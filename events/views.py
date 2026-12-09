@@ -24,6 +24,8 @@ def event_detail(request, event_id):
 
     available_places = event.capacity - active_reservations
 
+    resources = event.resources.filter(active=True)
+
     user_has_reservation = False
 
     if request.user.is_authenticated:
@@ -39,5 +41,7 @@ def event_detail(request, event_id):
             "event": event,
             "available_places": available_places,
             "user_has_reservation": user_has_reservation,
+            "resources": resources,
         },
     )
+    

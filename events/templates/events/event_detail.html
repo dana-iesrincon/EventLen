@@ -54,57 +54,86 @@
         </p>
 
         {% if event.minimum_age %}
-            <p>
-                <strong>Edad mínima:</strong>
-                {{ event.minimum_age }} años
-            </p>
+        <p>
+            <strong>Edad mínima:</strong>
+            {{ event.minimum_age }} años
+        </p>
         {% endif %}
+
+        <hr>
+
+        <h2 class="h4 mb-3">Recursos asociados</h2>
+
+        {% for resource in resources %}
+
+        <div class="border rounded p-3 mb-3">
+
+            <h3 class="h5">
+                {{ resource.name }}
+            </h3>
+
+            <p>
+                <strong>Tipo:</strong>
+                {{ resource.get_resource_type_display }}
+            </p>
+
+            {% if resource.description %}
+            <p class="mb-0">
+                {{ resource.description }}
+            </p>
+            {% endif %}
+
+        </div>
+
+        {% empty %}
+
+        <p class="text-muted">
+            Este evento no tiene recursos asociados.
+        </p>
+
+        {% endfor %}
+
+        <hr>
 
         {% if user.is_authenticated %}
 
-            {% if user_has_reservation %}
+        {% if user_has_reservation %}
 
-                <div class="alert alert-success">
-                    Ya estás inscrito en este evento.
-                </div>
+        <div class="alert alert-success">
+            Ya estás inscrito en este evento.
+        </div>
 
-                <form
-                    method="post"
-                    action="{% url 'reservations:cancel_reservation' event.id %}"
-                >
-                    {% csrf_token %}
+        <form method="post" action="{% url 'reservations:cancel_reservation' event.id %}">
+            {% csrf_token %}
 
-                    <button type="submit" class="btn btn-danger">
-                        Cancelar reserva
-                    </button>
-                </form>
+            <button type="submit" class="btn btn-danger">
+                Cancelar reserva
+            </button>
+        </form>
 
-            {% elif available_places > 0 %}
+        {% elif available_places > 0 %}
 
-                <form
-                    method="post"
-                    action="{% url 'reservations:reserve_event' event.id %}"
-                >
-                    {% csrf_token %}
+        <form method="post" action="{% url 'reservations:reserve_event' event.id %}">
+            {% csrf_token %}
 
-                    <button type="submit" class="btn btn-success">
-                        Reservar plaza
-                    </button>
-                </form>
-
-            {% else %}
-
-                <div class="alert alert-warning">
-                    No quedan plazas disponibles.
-                </div>
-
-            {% endif %}
+            <button type="submit" class="btn btn-success">
+                Reservar plaza
+            </button>
+        </form>
 
         {% else %}
 
-            <div class="alert alert-info">
-                Debes iniciar sesión para reservar una plaza.
-            </div>
+        <div class="alert alert-warning">
+            No quedan plazas disponibles.
+        </div>
+
+        {% endif %}
+
+        {% else %}
+
+        <div class="alert alert-info">
+            Debes iniciar sesión para reservar una plaza.
+        </div>
 
         {% endif %}
 

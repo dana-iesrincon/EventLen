@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     'events.apps.EventsConfig',
     "reservations.apps.ReservationsConfig",
     "users.apps.UsersConfig",
+    "resources.apps.ResourcesConfig",
 ]
 
 MIDDLEWARE = [
