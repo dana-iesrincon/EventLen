@@ -2,9 +2,7 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
-
 from events.models import Event
-
 from .models import Reservation
 
 
@@ -16,6 +14,14 @@ def reserve_event(request, event_id):
         id=event_id,
         active=True,
     )
+
+    if event.has_started:
+        messages.warning(
+            request,
+            "No puedes reservar una plaza en un evento que ya ha comenzado.",
+        )
+
+        return redirect("event_detail", event_id=event.id)
 
     reservation = Reservation.objects.filter(
         user=request.user,

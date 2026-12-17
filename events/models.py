@@ -1,4 +1,5 @@
 from django.db import models
+from django.utils import timezone
 
 
 class Event(models.Model):
@@ -50,4 +51,10 @@ class Event(models.Model):
 
     def __str__(self):
         return self.title
+
+    @property
+    def has_started(self):
+        now = timezone.localtime()
+
+        return (self.date, self.time) <= (now.date(), now.time())
     

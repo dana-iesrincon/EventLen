@@ -120,7 +120,14 @@
             </button>
         </form>
 
-        {% elif available_places > 0 %}
+        {% elif event.has_started %}
+
+    <div class="alert alert-warning">
+        Este evento ya ha comenzado.
+        No se admiten nuevas reservas.
+    </div>
+
+{% elif available_places > 0 %}
 
         <form method="post" action="{% url 'reservations:reserve_event' event.id %}">
             {% csrf_token %}
