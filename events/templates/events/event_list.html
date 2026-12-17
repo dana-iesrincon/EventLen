@@ -8,6 +8,87 @@ Eventos | EventLen
 
 <h1 class="mb-4">Eventos disponibles</h1>
 
+<form method="get" class="card card-body mb-4">
+
+    <div class="row g-3">
+
+        <div class="col-md-6">
+            <label for="search" class="form-label">
+                Buscar eventos
+            </label>
+
+            <input
+                type="text"
+                id="search"
+                name="search"
+                class="form-control"
+                placeholder="Nombre o descripción del evento"
+                value="{{ search }}"
+            >
+        </div>
+
+        <div class="col-md-3">
+            <label for="category" class="form-label">
+                Categoría
+            </label>
+
+            <select
+                id="category"
+                name="category"
+                class="form-select"
+            >
+                <option value="">Todas las categorías</option>
+
+                {% for value, label in categories %}
+                    <option
+                        value="{{ value }}"
+                        {% if category == value %}selected{% endif %}
+                    >
+                        {{ label }}
+                    </option>
+                {% endfor %}
+
+            </select>
+        </div>
+
+        <div class="col-md-3">
+            <label for="date" class="form-label">
+                Fecha
+            </label>
+
+            <input
+                type="date"
+                id="date"
+                name="date"
+                class="form-control"
+                value="{{ date }}"
+            >
+        </div>
+
+        <div class="col-12">
+            <button type="submit" class="btn btn-primary">
+                Buscar
+            </button>
+
+            <a
+                href="{% url 'event_list' %}"
+                class="btn btn-outline-secondary"
+            >
+                Limpiar filtros
+            </a>
+        </div>
+
+    </div>
+
+    {% if date_error %}
+        <div class="alert alert-warning mt-3 mb-0">
+            La fecha introducida no es válida.
+            No se ha aplicado el filtro de fecha.
+        </div>
+    {% endif %}
+
+</form>
+
 <div class="row g-4">
 
     {% for event in events %}
