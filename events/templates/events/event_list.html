@@ -32,11 +32,8 @@ Eventos | EventLen
                 Categoría
             </label>
 
-            <select
-                id="category"
-                name="category"
-                class="form-select"
-            >
+            <select id="category" name="category" class="form-select">
+
                 <option value="">Todas las categorías</option>
 
                 {% for value, label in categories %}
@@ -70,10 +67,7 @@ Eventos | EventLen
                 Buscar
             </button>
 
-            <a
-                href="{% url 'event_list' %}"
-                class="btn btn-outline-secondary"
-            >
+            <a href="{% url 'event_list' %}" class="btn btn-outline-secondary">
                 Limpiar filtros
             </a>
         </div>
@@ -95,6 +89,15 @@ Eventos | EventLen
 
         <div class="col-md-6 col-lg-4">
             <div class="card h-100">
+
+                {% if event.image %}
+                    <img
+                        src="{{ event.image.url }}"
+                        class="card-img-top"
+                        alt="{{ event.title }}"
+                        style="height: 220px; object-fit: cover;"
+                    >
+                {% endif %}
 
                 <div class="card-body">
 
@@ -138,10 +141,7 @@ Eventos | EventLen
                         </p>
                     {% endif %}
 
-                    <a
-                        href="{% url 'event_detail' event.id %}"
-                        class="btn btn-primary"
-                    >
+                    <a href="{% url 'event_detail' event.id %}" class="btn btn-primary">
                         Ver detalles
                     </a>
 

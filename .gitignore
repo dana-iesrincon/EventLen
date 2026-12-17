@@ -219,3 +219,6 @@ __marimo__/
 
 # Base de datos local
 db.sqlite3
+
+# Archivos multimedia locales
+/media/
